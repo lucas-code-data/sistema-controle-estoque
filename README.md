@@ -1,121 +1,98 @@
-Sistema de Controle de Estoque
+# Sistema de Controle de Estoque
 
-Aplicação desenvolvida em Python e MySQL para gerenciamento de estoque de produtos. O sistema permite realizar operações de cadastro, atualização, consulta, vendas e exclusão de produtos, além de fornecer informações sobre os níveis de estoque e indicadores financeiros.
+Aplicação de linha de comando desenvolvida em **Python** e **MySQL** para administrar os produtos de uma loja. O sistema reúne operações de cadastro, consulta, atualização, venda e exclusão, além de consultas para acompanhar o nível e o valor do estoque.
 
-Funcionalidades
+## Funcionalidades
 
-Gerenciamento de produtos
+### Produtos
 
-Cadastro de produtos com geração automática de código identificador.
+- Cadastrar produtos com geração automática de código (`PROD1`, `PROD2` e assim por diante).
+- Listar os produtos cadastrados.
+- Buscar um produto pelo ID.
+- Atualizar informações do produto.
+- Excluir produtos com confirmação.
 
-Atualização das informações dos produtos.
+### Estoque e vendas
 
-Busca de produtos pelo ID.
+- Registrar vendas e atualizar a quantidade disponível.
+- Validar a quantidade solicitada antes de concluir uma venda.
+- Definir uma quantidade mínima para cada produto.
+- Consultar produtos com estoque igual ou inferior ao mínimo definido, incluindo produtos sem unidades disponíveis.
 
-Listagem de todos os produtos cadastrados.
+### Indicadores
 
-Exclusão de produtos com confirmação.
+- Consultar a quantidade de produtos cadastrados e o total de unidades em estoque.
+- Calcular o valor de custo do estoque atual.
+- Estimar o faturamento caso todas as unidades disponíveis sejam vendidas pelo preço cadastrado.
+- Calcular o lucro bruto estimado considerando a quantidade atual de cada produto.
+- Consultar um ranking dos cinco produtos com maior preço de custo, maior preço de venda ou maior quantidade em estoque.
 
-Controle de estoque
+## Tecnologias
 
-Registro de vendas com atualização automática da quantidade disponível.
+- **Python 3.12 ou superior** — implementação da aplicação e das regras de negócio.
+- **MySQL** — armazenamento dos dados.
+- **MySQL Connector/Python** — conexão entre Python e MySQL.
+- **python-dotenv** — leitura das configurações armazenadas em variáveis de ambiente.
 
-Identificação de produtos com estoque baixo ou zerado.
+## Estrutura do projeto
 
-Definição de quantidade mínima para cada produto.
-
-Validação da quantidade disponível antes de realizar uma venda.
-
-Informações e indicadores
-
-Consulta da quantidade total de produtos cadastrados.
-
-Cálculo do valor investido no estoque com base nos preços de custo.
-
-Estimativa do faturamento potencial caso todo o estoque seja vendido.
-
-Cálculo do lucro bruto estimado.
-
-Ranking dos cinco produtos com maiores preços de custo, preços de venda ou quantidades em estoque.
-
-Tecnologias utilizadas
-
-Python: desenvolvimento da aplicação e implementação das regras de negócio.
-
-MySQL: armazenamento e gerenciamento dos dados.
-
-MySQL Connector/Python: integração entre Python e MySQL.
-
-Python-dotenv: gerenciamento das variáveis de ambiente.
-
-Estrutura do projeto
-
+```text
 sistema-controle-estoque/
-│
 ├── main.py
 ├── database.py
 ├── validacoes.py
 ├── cadastro_produtos.py
 ├── informacao_produtos.py
-│
 ├── .env.example
 ├── .gitignore
 └── requirements.txt
+```
 
-Descrição dos arquivos:
+| Arquivo | Responsabilidade |
+|---|---|
+| `main.py` | Exibe o menu principal e direciona o usuário para as operações. |
+| `database.py` | Configura e fornece a conexão com o MySQL. |
+| `validacoes.py` | Reúne as validações de texto, preço, quantidade e estoque. |
+| `cadastro_produtos.py` | Contém as operações de cadastro, atualização, venda e exclusão. |
+| `informacao_produtos.py` | Contém as consultas, listagens e indicadores do estoque. |
 
-Arquivo
+## Requisitos
 
-Responsabilidade
+Antes de executar o projeto, tenha instalado:
 
-main.py
+- Python 3.12 ou superior.
+- MySQL Server.
+- Git (para clonar o repositório).
 
-Menu principal e navegação do sistema.
+## Como executar
 
-database.py
+### 1. Clone o repositório
 
-Estabelece a conexão com o MySQL.
-
-validacoes.py
-
-Centraliza as funções de validação e verificações do estoque.
-
-cadastro_produtos.py
-
-Gerencia cadastro, atualização, vendas e exclusão de produtos.
-
-informacao_produtos.py
-
-Realiza consultas, listagens e cálculos de indicadores.
-
-Instalação e configuração
-
-1. Clone o repositório
-
+```bash
 git clone https://github.com/lucas-code-data/sistema-controle-estoque.git
-
-Entre na pasta do projeto:
-
 cd sistema-controle-estoque
+```
 
-2. Crie um ambiente virtual
+### 2. Crie e ative um ambiente virtual
 
+No Windows PowerShell:
+
+```powershell
 python -m venv .venv
-
-Ative o ambiente virtual no Windows PowerShell:
-
 .\.venv\Scripts\Activate.ps1
+```
 
-3. Instale as dependências
+### 3. Instale as dependências
 
+```bash
 python -m pip install -r requirements.txt
+```
 
-4. Configure o banco de dados
+### 4. Crie o banco de dados e a tabela
 
-Certifique-se de que o MySQL Server esteja instalado e em execução.
+No MySQL Workbench ou em outro cliente MySQL, execute:
 
-Crie o banco de dados e a tabela executando o seguinte script no MySQL Workbench:
-
+```sql
 CREATE DATABASE IF NOT EXISTS sistema_estoque;
 
 USE sistema_estoque;
@@ -131,38 +108,44 @@ CREATE TABLE IF NOT EXISTS produtos (
     quantidade INT NOT NULL,
     estoque_min INT NOT NULL DEFAULT 5,
     data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP,
-
     PRIMARY KEY (id),
     UNIQUE KEY codigo (codigo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
 
-5. Configure as variáveis de ambiente
+### 5. Configure as variáveis de ambiente
 
-Crie seu arquivo .env a partir do modelo disponibilizado:
+Crie seu arquivo `.env` usando o modelo:
 
+```powershell
 Copy-Item .env.example .env
+```
 
-Abra o arquivo .env e informe suas credenciais do MySQL:
+Abra o `.env` e informe os dados de conexão do seu MySQL:
 
+```env
 DB_HOST=localhost
 DB_USER=seu_usuario
 DB_PASSWORD=sua_senha
 DB_DATABASE=sistema_estoque
+```
 
-Importante: o arquivo .env contém informações privadas e não deve ser compartilhado ou enviado ao GitHub.
+> **Importante:** não publique nem compartilhe o arquivo `.env`. Ele contém credenciais de acesso ao banco de dados. O `.gitignore` do projeto já está configurado para ignorá-lo.
 
-6. Execute a aplicação
+### 6. Execute a aplicação
 
-Com o ambiente virtual ativado e o banco de dados configurado, execute:
+Com o MySQL em execução e o ambiente virtual ativado:
 
+```bash
 python main.py
+```
 
-Objetivo do projeto
+## Objetivo do projeto
 
-Este projeto foi desenvolvido com o objetivo de praticar e consolidar conhecimentos em Python e MySQL, explorando conceitos como programação modular, funções, validação de dados, tratamento de exceções, operações CRUD, consultas SQL e integração com banco de dados.
+Este projeto foi desenvolvido para praticar e consolidar conhecimentos em Python e MySQL. Durante sua construção, foram trabalhados conceitos de programação modular, funções, validação de dados, tratamento de exceções, operações CRUD, consultas SQL e integração com banco de dados.
 
-O desenvolvimento também permitiu trabalhar com regras de negócio relacionadas ao controle de estoque e à obtenção de informações gerenciais.
+---
 
-Desenvolvido por Lucas Silva
+Desenvolvido por **Lucas Silva**
 
-GitHub
+[Repositório no GitHub](https://github.com/lucas-code-data/sistema-controle-estoque)
